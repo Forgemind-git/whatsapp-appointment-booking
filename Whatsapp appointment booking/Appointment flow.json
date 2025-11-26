@@ -1,0 +1,1801 @@
+{
+  "name": "Appointment flow",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"If you have any questions just click one of the following buttons 👇🏻\\n\\nThank you for choosing Forgemind Hospital 💙\"\n    },\n    \"action\": {\n      \"buttons\": [\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"view_booking\",\n            \"title\": \"View booking\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"reschedule\",\n            \"title\": \"Reschedule\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"cancel\",\n            \"title\": \"Cancel\"\n          }\n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        256,
+        1552
+      ],
+      "id": "b26f5b3e-342a-4871-ab51-829339aa596e",
+      "name": "Thank and visit again",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1696,
+        400
+      ],
+      "id": "71bf6438-7f5d-44fa-a953-fe2e209857b2",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Hi, welcome to Forgemind Hospital 👋\\nI can help you book an appointment.\\n\\nHow would you like to continue?\"\n    },\n    \"action\": {\n      \"buttons\": [\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"type_your_details\",\n            \"title\": \"Type your details\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"send_a_voice_message\",\n            \"title\": \"Send a voice message\"\n          }\n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -608,
+        -192
+      ],
+      "id": "b77ad5ab-facf-41c9-94f6-f45a08b4a436",
+      "name": "Welcome message",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "565738016632106",
+        "recipientPhoneNumber": "=+{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+        "textBody": "=Please share the patient details.\n\n* Patient full name\n* Reason for visit (example: fever, checkup, follow up, etc.)",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -896,
+        592
+      ],
+      "id": "2d36d3f7-a693-469a-b688-2de112830281",
+      "name": "Send Text input reply",
+      "webhookId": "becc2e98-901d-41a0-94be-f5092e925bbe",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "565738016632106",
+        "recipientPhoneNumber": "=+{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+        "textBody": "=Please send a voice note with:\n\n* Patient name\n* Reason for visit",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -896,
+        784
+      ],
+      "id": "1306570b-172a-4be0-ab17-00d0fe59e0af",
+      "name": "Send Voice input reply",
+      "webhookId": "becc2e98-901d-41a0-94be-f5092e925bbe",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Got it ✅\\nPatient name: {{ $json['Patient Name'] }}\\nReason: {{ $json['Reason for visit'] }}\\n\\nIs this correct?\"\n    },\n    \"action\": {\n      \"buttons\": [\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"yes_correct\",\n            \"title\": \"Yes, correct\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"edit_details\",\n            \"title\": \"Edit details\"\n          }\n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        480,
+        400
+      ],
+      "id": "66ca6a8a-ab99-4220-bc53-15a65e3e2aa9",
+      "name": "Detail confirmation",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"messaging_product\": \"whatsapp\",\n    \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n    \"type\": \"interactive\",\n    \"interactive\": {\n      \"type\": \"list\",\n      \"body\": {\n        \"text\": \"Please select the department or doctor: 👇\"\n      },\n      \"action\": {\n        \"button\": \"View options\",\n        \"sections\": [\n          {\n            \"title\": \"Task options\",\n            \"rows\": [\n              {\n                \"id\": \"dept_general_physician\",\n                \"title\": \"General Physician\"\n              },\n              {\n                \"id\": \"dept_pediatrics\",\n                \"title\": \"Pediatrics\"\n              },\n              {\n                \"id\": \"dept_orthopedics\",\n                \"title\": \"Orthopedics\"\n              },\n              {\n                \"id\": \"dept_gynecology\",\n                \"title\": \"Gynecology\"\n              },\n              {\n                \"id\": \"dept_other\",\n                \"title\": \"Other\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -896,
+        976
+      ],
+      "id": "1e8033d4-a40f-497f-ad58-735359f0c38f",
+      "name": "Choose department",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"You selected: {{ $json.messages[0].interactive.list_reply.title }} 🕚\\nPlease confirm.\"\n    },\n    \"action\": {\n      \"buttons\": [\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"confirm_appointment\",\n            \"title\": \"Confirm appointment\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"Change time\",\n            \"title\": \"change_time\"\n          }\n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -896,
+        1360
+      ],
+      "id": "d8c48942-212e-4517-95e5-856e01a3c1dd",
+      "name": "Appointment confirmation",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"messaging_product\": \"whatsapp\",\n    \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n    \"type\": \"interactive\",\n    \"interactive\": {\n      \"type\": \"list\",\n      \"body\": {\n        \"text\": \"Here are the available slots for today and tomorrow 👇\\n\\nToday:\\n* 10:30 AM\\n* 11:00 AM\\n* 11:30 AM\\nTomorrow:\\n* 9:30 AM\\n* 10:00 AM\\n* 10:30 AM\\n\\nPlease choose one slot.\"\n      },\n      \"action\": {\n        \"button\": \"View options\",\n        \"sections\": [\n          {\n            \"title\": \"Task options\",\n            \"rows\": [\n              {\n                \"id\": \"ts_10_30_today\",\n                \"title\": \"10:30 AM today\"\n              },\n              {\n                \"id\": \"ts_11_today\",\n                \"title\": \"11:00 AM today\"\n              },\n              {\n                \"id\": \"ts_11_30_today\",\n                \"title\": \"11:30 AM today\"\n              },\n              {\n                \"id\": \"ts_9_30_tomorrow\",\n                \"title\": \"9:30 AM tomorrow\"\n              },\n              {\n                \"id\": \"ts_10_tomorrow\",\n                \"title\": \"10:00 AM tomorrow\"\n              }\n            ]\n          }\n        ]\n      }\n    }\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -896,
+        1168
+      ],
+      "id": "b6f2e03e-7c42-4594-b979-da45b7c493a0",
+      "name": "Choose time slot",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "565738016632106",
+        "recipientPhoneNumber": "=+{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+        "textBody": "=Great! Your appointment has been created ✅\n\nTo add this to your calendar, click the link below:\n[Google Calendar Link]\n\nThis link will open Google Calendar with your appointment time pre-filled. You can save it there as a reminder.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -896,
+        1552
+      ],
+      "id": "5cbde61e-314b-4650-bf64-cc00bfae7a0c",
+      "name": "Send meeting link",
+      "webhookId": "88b866f1-e8f9-455c-bc11-20bdaaca4c23",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "565738016632106",
+        "recipientPhoneNumber": "=+{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+        "textBody": "=Your booking is confirmed 🎉\n\nPatient: {{ $('Get row(s) in sheet').item.json['Patient Name'] }}\nDepartment: {{ $('Get row(s) in sheet').item.json.Department }}\nDate: {{ $('Get row(s) in sheet').item.json.Date }}\nTime: {{ $('Get row(s) in sheet').item.json.Time }}\nToken number: {{ $json['Token Number'] }}\nPlease reach the hospital 10–15 minutes before your token is called.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -32,
+        1552
+      ],
+      "id": "d06eeab4-5267-4d6c-94b5-0346a517a28b",
+      "name": "Send confirmation message",
+      "webhookId": "88b866f1-e8f9-455c-bc11-20bdaaca4c23",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "565738016632106",
+        "recipientPhoneNumber": "=+{{ $('When Executed by Another Workflow').item.json.contacts[0].wa_id }}",
+        "textBody": "Processing shared Input audio...",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -1184,
+        400
+      ],
+      "id": "de619e58-acdb-454d-b651-4a49439dc940",
+      "name": "Send processing message",
+      "webhookId": "21cff439-80ce-4f25-a09c-39f45cdba4f8",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $('When Executed by Another Workflow').first().json.messages[0].audio.id }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -896,
+        400
+      ],
+      "id": "66ee23fb-284f-47e2-9edd-78ebedfd6289",
+      "name": "Download media",
+      "webhookId": "a3ba7ff3-4745-49c3-8dd2-f3b98a1b644f",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "lL1GgrllRKYWJV0E",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -608,
+        400
+      ],
+      "id": "bad65ab5-3036-416c-8384-c7388fb15e7d",
+      "name": "Download audio",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "translate",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        400
+      ],
+      "id": "a91eb9f7-ade9-47b4-8cd5-aae5b4fbfdbc",
+      "name": "Translate a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "Zmb9oacOxLJZfNhF",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "patient_name",
+              "description": "The name of the patient, usually a person name, return empty if not found",
+              "required": true
+            },
+            {
+              "name": "reason_for visit",
+              "description": "the reason for visiting a hospital (example: fever, checkup, follow up, etc.). return empty string if not available",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        400
+      ],
+      "id": "60c09f47-1833-41e9-81a9-2f6dffd9ad8e",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        624
+      ],
+      "id": "d154ce0d-b3f9-4547-a593-e1f026a04db1",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xh3zFGiKLCEqzHWS",
+          "name": "Contact @Google Gemini account API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.messages[0].text.body }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "is_greeting",
+              "type": "boolean",
+              "description": "Is the text a greeting or not, return false if not",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -1248,
+        -32
+      ],
+      "id": "f6699c2e-42ea-4463-a522-9c501619e78f",
+      "name": "Information Extractor1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1184,
+        192
+      ],
+      "id": "0056222c-0c82-4eef-8681-e38bbdb57d70",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xh3zFGiKLCEqzHWS",
+          "name": "Contact @Google Gemini account API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ec51dea-2d40-4884-8091-754a70450ad7",
+              "leftValue": "={{ $json.output.is_greeting }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -896,
+        -32
+      ],
+      "id": "f8c0b58e-6f2c-4b8b-82af-c7ca65ae571d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].interactive.button_reply.id }}",
+                    "rightValue": "=type_your_details",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "056ab00f-289e-4640-8b86-a7b850944937"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4c1b72ad-5004-44aa-9bef-d11750178d2a",
+                    "leftValue": "={{ $json.messages[0].interactive.button_reply.id }}",
+                    "rightValue": "send_a_voice_message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a451598c-93d9-45c8-86dd-83870039d4fc",
+                    "leftValue": "={{ $json.messages[0].interactive.button_reply.id }}",
+                    "rightValue": "yes_correct",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5a9e3c41-55a8-491b-bb8a-346227e57e24",
+                    "leftValue": "={{ $json.messages[0].interactive.list_reply.id }}",
+                    "rightValue": "dept_",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0f301a4d-34d4-4704-83d9-fbc7fe0b1ad1",
+                    "leftValue": "={{ $json.messages[0].interactive.list_reply.id }}",
+                    "rightValue": "ts_",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3fe73cd2-56ea-411c-9920-86e0194373ec",
+                    "leftValue": "={{ $json.messages[0].interactive.button_reply.id }}",
+                    "rightValue": "confirm_appointment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -1184,
+        1008
+      ],
+      "id": "d1aa0f8a-db77-47b2-af26-4a77101dc2a4",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].text.body }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "57892a8a-a136-45fa-859b-888bdaac31cc"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "31bbb378-f773-4448-88a6-573a18a93ad2",
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -1472,
+        384
+      ],
+      "id": "505da164-b1e0-4dc9-a619-21aa99604288",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('When Executed by Another Workflow').first().json.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Got it ✅\\nPatient name: {{ $json['Patient Name'] }}\\nReason: {{ $json['Reason for visit'] }}\\n\\nIs this correct?\"\n    },\n    \"action\": {\n      \"buttons\": [\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"yes_correct\",\n            \"title\": \"Yes, correct\"\n          }\n        },\n        {\n          \"type\": \"reply\",\n          \"reply\": {\n            \"id\": \"edit_details\",\n            \"title\": \"Edit details\"\n          }\n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -32,
+        112
+      ],
+      "id": "907eade9-e8b4-4981-9353-6e8152eafce3",
+      "name": "Detail confirmation1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "GtOuqsamNeLSrHBe",
+          "name": "Whatsapp Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $('When Executed by Another Workflow').first().json.messages[0].text.body }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "patient_name",
+              "description": "The name of the patient, usually a person name, return empty if not found",
+              "required": true
+            },
+            {
+              "name": "reason_for visit",
+              "description": "the reason for visiting a hospital (example: fever, checkup, follow up, etc.). return empty string if not available",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -672,
+        0
+      ],
+      "id": "5d0d9868-2a73-4624-b729-256f63a08aba",
+      "name": "Information Extractor2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        224
+      ],
+      "id": "7825fb34-2c47-456c-a3f0-d97cce3f3643",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xh3zFGiKLCEqzHWS",
+          "name": "Contact @Google Gemini account API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Mobile Number": "={{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+            "Department": "={{ $('Switch').first().json.messages[0].interactive.list_reply.title }}"
+          },
+          "matchingColumns": [
+            "Mobile Number"
+          ],
+          "schema": [
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reason for visit",
+              "displayName": "Reason for visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Token Number",
+              "displayName": "Token Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        1168
+      ],
+      "id": "0f664f77-5c24-4044-860a-0f3059cbb65b",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Mobile Number": "={{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+            "Date": "={{ $('Switch').item.json.messages[0].interactive.list_reply.title.split(' ')[2] == 'today' ? $now.format('dd/MM/yyyy') : $now.plus(1,'day').format('dd/MM/yyyy') }}",
+            "Time": "={{ $('Switch').item.json.messages[0].interactive.list_reply.title.replaceAll(' today','').replaceAll(' tomorrow','') }}"
+          },
+          "matchingColumns": [
+            "Mobile Number"
+          ],
+          "schema": [
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reason for visit",
+              "displayName": "Reason for visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Token Number",
+              "displayName": "Token Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        1360
+      ],
+      "id": "84a7b749-b0d1-4c9b-85eb-0019b75ba412",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Mobile Number": "={{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+            "Patient Name": "={{ $json.output.patient_name }}",
+            "Reason for visit": "={{ $json.output['reason_for visit'] }}"
+          },
+          "matchingColumns": [
+            "Mobile Number"
+          ],
+          "schema": [
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reason for visit",
+              "displayName": "Reason for visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Token Number",
+              "displayName": "Token Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -320,
+        112
+      ],
+      "id": "cfa2b70b-0422-47e6-8f5d-40d0f6942664",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Mobile Number",
+              "lookupValue": "={{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        1552
+      ],
+      "id": "ba672543-db5c-4a4c-96c6-27185ce14ba4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "Token Number": "={{ 1 }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reason for visit",
+              "displayName": "Reason for visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Token Number",
+              "displayName": "Token Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -320,
+        1552
+      ],
+      "id": "3f1c026a-c062-44d6-9519-bd2caf116209",
+      "name": "Update token number in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw",
+          "mode": "list",
+          "cachedResultName": "Appointment Booking",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k81NAehV7vFOYgE6X7kwN42zqCOa8hdZxE-taJSzcsw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Mobile Number": "={{ $('When Executed by Another Workflow').first().json.contacts[0].wa_id }}",
+            "Patient Name": "={{ $json.output.patient_name }}",
+            "Reason for visit": "={{ $json.output['reason_for visit'] }}"
+          },
+          "matchingColumns": [
+            "Mobile Number"
+          ],
+          "schema": [
+            {
+              "id": "Mobile Number",
+              "displayName": "Mobile Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reason for visit",
+              "displayName": "Reason for visit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Token Number",
+              "displayName": "Token Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        400
+      ],
+      "id": "133961cc-08e9-4f0e-83d5-3eb4371f07a0",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "s8sEk2fyuhTnpgHh",
+          "name": "Google Sheets contact@Forge"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "messaging_product": "whatsapp",
+          "metadata": {
+            "display_phone_number": "916380781053",
+            "phone_number_id": "565738016632106"
+          },
+          "contacts": [
+            {
+              "profile": {
+                "name": "Nishanth"
+              },
+              "wa_id": "916383450870"
+            }
+          ],
+          "messages": [
+            {
+              "context": {
+                "from": "916380781053",
+                "id": "wamid.HBgMOTE2MzgzNDUwODcwFQIAERgSMEU0RUM4NENEMDRFQzZFRkFDAA=="
+              },
+              "from": "916383450870",
+              "id": "wamid.HBgMOTE2MzgzNDUwODcwFQIAEhgUM0E3OTA1MjhGMUM3QTI3NTlBNTYA",
+              "timestamp": "1764131091",
+              "type": "interactive",
+              "interactive": {
+                "type": "button_reply",
+                "button_reply": {
+                  "id": "confirm_appointment",
+                  "title": "Confirm appointment"
+                }
+              }
+            }
+          ],
+          "field": "messages"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment confirmation": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose time slot": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send meeting link": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send confirmation message": {
+      "main": [
+        [
+          {
+            "node": "Thank and visit again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send processing message": {
+      "main": [
+        [
+          {
+            "node": "Download media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download media": {
+      "main": [
+        [
+          {
+            "node": "Download audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download audio": {
+      "main": [
+        [
+          {
+            "node": "Translate a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate a recording": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Information Extractor2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send Text input reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Voice input reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Choose department",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Choose time slot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Appointment confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send meeting link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send processing message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Detail confirmation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Update token number in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update token number in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send confirmation message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Detail confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a81a124c-32b2-4b68-b1ad-7e0c639ba61c",
+  "meta": {
+    "instanceId": "68aa8f5167608c6b5afee3b968be4726e841213c8d18a3c66cddf36d2bf3bb5a"
+  },
+  "id": "W3ZqOy2KlSmr1yCu",
+  "tags": [
+    {
+      "updatedAt": "2025-03-19T18:28:36.886Z",
+      "createdAt": "2025-03-19T18:28:36.886Z",
+      "id": "xWn1tSWkEl41XVhY",
+      "name": "For Video"
+    }
+  ]
+}
